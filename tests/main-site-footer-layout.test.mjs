@@ -44,3 +44,14 @@ test("Footer stays in a responsive three-column layout without changing dashboar
  assert.match(parent,/import ParentNotifications from/);
  assert.match(parent,/import ParentProgressSummary from/);
 });
+
+test("Footer credits website development using the preserved BENU’S NATURALS Crownstun logo",()=>{
+ const crownstunLogo=read("public/crownstun-marketing-partner.svg");
+ assert.match(footer,/Website Designed &amp; Developed by/);
+ assert.match(footer,/src="\/crownstun-marketing-partner\\.svg"/);
+ assert.match(footer,/href="https:\/\/www\\.crownstun\\.com\/"/);
+ assert.match(footer,/width=\\{86\\}/);
+ assert.match(css,/swastha-site-footer__partner-logo/);
+ assert.match(crownstunLogo,/viewBox="0 0 660 418"/);
+ assert.match(crownstunLogo,/aria-label="CROWNSTUN Strategy Group"/);
+});

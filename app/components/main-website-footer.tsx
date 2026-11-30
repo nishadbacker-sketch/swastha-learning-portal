@@ -44,6 +44,26 @@ export default function MainWebsiteFooter() {
       </div>
       <div className="swastha-site-footer__bottom">
         <p>Nurturing Every Ability, Empowering Every Child.</p>
+        <div className="swastha-site-footer__credit">
+          <span className="swastha-site-footer__credit-label">Website Designed &amp; Developed by</span>
+          <a
+            className="swastha-site-footer__partner-link"
+            href="https://www.crownstun.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Website designed and developed by CROWNSTUN Strategy Group"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="swastha-site-footer__partner-logo"
+              src="/crownstun-marketing-partner.svg"
+              alt="CROWNSTUN Strategy Group"
+              width={86}
+              height={55}
+              loading="lazy"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
