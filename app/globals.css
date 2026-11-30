@@ -474,7 +474,7 @@ body .swastha-site-footer__credit {
   margin-top: 13px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 10px;
 }
