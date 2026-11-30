@@ -473,10 +473,10 @@ body .swastha-site-footer__bottom p {
 body .swastha-site-footer__credit {
   margin-top: 13px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
 }
 body .swastha-site-footer__credit-label {
   font-size: 11px;
