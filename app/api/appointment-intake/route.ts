@@ -154,7 +154,8 @@ export async function POST(request: NextRequest) {
     const {data:stored,error:screenError}=await db.rpc("swastha_record_public_screening",{p_request:{
       submission_key:submissionKey,guardian_name,whatsapp_number,
       contact_differs,contact_number,child_name,date_of_birth,age_range,current_class,
-      preferred_date,preferred_time,reason,source:"website_free_screening",screening_answers:answers
+      preferred_date,preferred_time,reason,source:"website_free_screening",screening_answers:answers,
+      campaign_source:raw.campaign_source==="meta_trial"?"meta_trial":null
     }});
     if(screenError){
       if(submissionKey && screenError.code==="23505"){

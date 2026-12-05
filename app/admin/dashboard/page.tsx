@@ -1,5 +1,6 @@
 "use client";
 import StaffToolsMenu from "../../components/staff-tools-menu";
+import CampaignMeasurement from "../../components/campaign-measurement";
 
 import BrandLogo from "../../components/brand-logo";
 import StaffNotificationsPopup from "../../components/staff-notifications-popup";
@@ -86,6 +87,7 @@ export default function AdminDashboard(){
    ]}>
    <AppointmentEscalations/>
  </StaffToolsMenu>
+ <CampaignMeasurement/>
  {error&&<p role="alert" style={{...box,color:"#b42318",background:"#fff1f2"}}>{error}</p>}
  {notice&&<p role="status" style={{...box,color:"#176b58",background:"#e9f7ef"}}>{notice}</p>}
  <p style={{color:"#64748b",fontSize:13}}>Staff permissions and student assignments are managed through the tools above. Parents cannot remove registered children.</p>

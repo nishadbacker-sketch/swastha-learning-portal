@@ -24,7 +24,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit
       - name: Certificate security regressions
-        run: node --test tests/parent-reviewed-assessment-certificate-download.test.mjs tests/launch-readiness-security.test.mjs
+        run: node --test tests/parent-reviewed-assessment-certificate-download.test.mjs tests/launch-readiness-security.test.mjs tests/privacy-safe-campaign-measurement.test.mjs
       - name: Next.js production build
         run: npm run build
       - name: Live login and public verification smoke
