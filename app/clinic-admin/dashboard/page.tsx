@@ -1,5 +1,6 @@
 "use client";
 import StaffToolsMenu from "../../components/staff-tools-menu";
+import CampaignMeasurement from "../../components/campaign-measurement";
 
 import BrandLogo from "../../components/brand-logo";
 import StaffNotificationsPopup from "../../components/staff-notifications-popup";
@@ -62,6 +63,7 @@ export default function ClinicAdminDashboard(){
      <TeacherManagement/>
      <AppointmentEscalations/>
    </StaffToolsMenu>
+ <CampaignMeasurement/>
   </div>
  </main>;
 }
