@@ -8,12 +8,13 @@ test("only allowlisted campaign source passes trusted assessment handoff",()=>{
   assert.match(p,/d\.campaign_source==="meta_trial"\?"meta_trial":null/);
   assert.match(p,/campaignSource\.current==="meta_trial"\?\{campaign_source:"meta_trial"\}/);
 });
-test("only saved assessments are attributed; failure does not break intake",()=>{
+test("source is allowlisted before the existing atomic intake RPC",()=>{
   const p=read("app/api/appointment-intake/route.ts");
-  assert.ok(p.indexOf('if (raw.campaign_source === "meta_trial"')>p.indexOf('db.rpc("swastha_record_public_screening"'));
-  assert.match(p,/\.eq\("appointment_enquiry_id",enquiry\.id\)/);
-  assert.match(p,/\.eq\("source","public_free_screening"\)/);
-  assert.match(p,/catch\{console\.error\("Internal campaign attribution unavailable"\);\}/);
+  const start=p.indexOf('db.rpc("swastha_record_public_screening"');
+  const block=p.slice(start,p.indexOf("if(screenError)",start));
+  assert.ok(start>=0);
+  assert.ok(block.includes('campaign_source:raw.campaign_source==="meta_trial"?"meta_trial":null'));
+  assert.doesNotMatch(p,/\.update\(\{source:/);
 });
 test("measurement route authenticates, checks admin role and reads only counts",()=>{
   const p=read("app/api/admin/campaign-measurement/route.ts");
