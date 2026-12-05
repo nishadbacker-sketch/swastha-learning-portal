@@ -68,6 +68,7 @@ export default function FreeChildDevelopmentAssessment(){
  const [error,setError]=useState("");
  const [website,setWebsite]=useState("");
  const key=useRef<string|null>(null);
+ const campaignSource=useRef<"meta_trial"|null>(null);
  const [embedded,setEmbedded]=useState(false);
 
  useEffect(()=>{
@@ -99,6 +100,7 @@ export default function FreeChildDevelopmentAssessment(){
    if(d.language==="ml"||d.language==="en")setLanguage(d.language);
    if(next.guardian.length<2||next.child.length<2||!/^[+\d\s()-]{8,20}$/.test(next.phone)||
      !/^\d{4}-\d{2}-\d{2}$/.test(next.dob)||!next.grade||!next.consent)return;
+   campaignSource.current=d.campaign_source==="meta_trial"?"meta_trial":null;
    setDetails(next);
    setStep("questions");
    (event.source as WindowProxy).postMessage({type:"swastha:free-assessment:accepted"} ,event.origin);
@@ -137,7 +139,8 @@ export default function FreeChildDevelopmentAssessment(){
     submission_key:key.current,guardian_name:details.guardian,whatsapp_number:details.phone,contact_differs:details.contact_differs,contact_number:details.contact_differs?details.contact_number:null,
     child_name:details.child,date_of_birth:details.dob,current_class:details.grade,
     preferred_date:details.preferred_date||null,preferred_time:details.preferred_time||null,
-    reason,consent:true,website:website,screening_answers:answers
+    reason,consent:true,website:website,screening_answers:answers,
+    ...(campaignSource.current==="meta_trial"?{campaign_source:"meta_trial"}:{})
    })});
    const body=await response.json().catch(()=>null);
    if(!response.ok)throw new Error(body?.error||"The clinic could not receive your request.");
