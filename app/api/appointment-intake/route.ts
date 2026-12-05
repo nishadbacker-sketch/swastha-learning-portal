@@ -175,6 +175,19 @@ export async function POST(request: NextRequest) {
       return fail("The assessment was recorded but its student ID could not be confirmed. Please retry using the same page.",503,origin);
     }
     const {data:enquiry}=await db.from("appointment_enquiries").select("id").eq("submission_key",submissionKey).maybeSingle();
+    // Internal attribution only. Mark the completed screening with a fixed label,
+    // not a click ID, raw URL, identity or assessment response. Do not alter
+    // clinical intake or retry a successful submission if attribution fails.
+    if (raw.campaign_source === "meta_trial" && enquiry && typeof stored.screening_id === "string") {
+      try {
+        const {error:sourceError}=await db.from("child_screening_submissions")
+          .update({source:"public_free_screening_meta_trial"})
+          .eq("id",stored.screening_id)
+          .eq("appointment_enquiry_id",enquiry.id)
+          .eq("source","public_free_screening");
+        if(sourceError) console.error("Internal campaign attribution failed:",sourceError.code);
+      }catch{console.error("Internal campaign attribution unavailable");}
+    }
     return NextResponse.json({ok:true,message:"Free assessment saved.",student_code:stored.student_code,certificate:enquiry?await certificateFor(enquiry.id):null},{status:201,headers:cors(origin)});
   }
   const { error } = await db.from("appointment_enquiries").insert({
