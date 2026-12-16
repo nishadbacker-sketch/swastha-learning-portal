@@ -995,3 +995,27 @@ body .swastha-site-footer__partner-logo {display:block;width:86px;height:auto;ma
 /* Approved transparent clinic logo: preserve colour on light surfaces, white mark on dark surfaces. */
 img[src="/swastha-official-logo-transparent-20261216.png"],img[src="/swastha-learning-clinic-logo.png"]{background:transparent!important;border-radius:0!important;}
 body .swastha-site-footer__logo,.swastha-staff-sidebar__brand img[src="/swastha-official-logo-transparent-20261216.png"]{background:transparent!important;filter:brightness(0) invert(1);}
+
+/* Logged-in footer alignment: the fixed desktop staff sidebar occupies 294px.
+   Keep the shared website footer in the remaining content area, not beneath the sidebar.
+   Parent/learner and public routes retain the full-width website footer. */
+@media (min-width:901px) {
+  body:has(.swastha-staff-route .swastha-staff-sidebar) > footer.swastha-site-footer {
+    width:calc(100% - 294px);
+    margin-left:294px;
+    margin-right:0;
+  }
+}
+/* At narrower desktop content widths the four columns would be crowded.
+   Match the website's responsive two-column treatment using available space. */
+@media (min-width:901px) and (max-width:1054px) {
+  body:has(.swastha-staff-route .swastha-staff-sidebar) > footer.swastha-site-footer .swastha-site-footer__inner {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px 12px;
+  }
+  body:has(.swastha-staff-route .swastha-staff-sidebar) > footer.swastha-site-footer .swastha-site-footer__about {grid-column:1/-1;}
+  body:has(.swastha-staff-route .swastha-staff-sidebar) > footer.swastha-site-footer .swastha-site-footer__logo {max-width:220px;}
+}
+@media (max-width:900px) {
+  body:has(.swastha-staff-route) > footer.swastha-site-footer {width:100%;margin-left:0;margin-right:0;}
+}

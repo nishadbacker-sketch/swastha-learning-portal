@@ -58,3 +58,10 @@ test("Footer credits website development using the preserved BENU’S NATURALS C
  assert.match(crownstunLogo,/viewBox="0 0 660 418"/);
  assert.match(crownstunLogo,/aria-label="CROWNSTUN Strategy Group"/);
 });
+
+test("Logged-in desktop footer clears the fixed staff sidebar while public and mobile footers stay full width",()=>{
+ assert.match(css,/body:has\(\.swastha-staff-route \.swastha-staff-sidebar\) > footer\.swastha-site-footer\s*\{\s*width:calc\(100% - 294px\);\s*margin-left:294px;/);
+ assert.match(css,/@media \(min-width:901px\) and \(max-width:1054px\)/);
+ assert.match(css,/body:has\(\.swastha-staff-route\) > footer\.swastha-site-footer \{width:100%;margin-left:0;margin-right:0;\}/);
+ assert.match(layout,/<body>\{children\}<MainWebsiteFooter \/><\/body>/);
+});
