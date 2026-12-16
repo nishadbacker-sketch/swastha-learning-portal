@@ -197,7 +197,7 @@ export default function LoginPage({ initialRegister = false }: { initialRegister
   return (
     <main>
       <nav className="nav">
-        <a className="brand" href="/" aria-label="Swastha Learning Clinic home" style={{ letterSpacing: 0 }}>
+        <a className="brand" href="https://swasthalearning.com/" aria-label="Swastha Learning Clinic home" style={{ letterSpacing: 0 }}>
           <BrandLogo />
         </a>
         <span className="nav-tag">SECURE ACCESS</span>
@@ -423,7 +423,7 @@ export default function LoginPage({ initialRegister = false }: { initialRegister
             </button>
           </p>
 
-          <a className="auth-home" href="/">
+          <a className="auth-home" href="https://swasthalearning.com/">
             ← Back to homepage
           </a>
         </div>
