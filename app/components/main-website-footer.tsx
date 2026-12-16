@@ -1,4 +1,4 @@
-const logoUrl = "https://storage.googleapis.com/hostinger-agents-public-assets-prod/assets/5e22f354-b41c-4d94-b43f-221d0f2d3db8.jpg";
+const logoUrl = "/swastha-learning-clinic-logo.png";
 
 export default function MainWebsiteFooter() {
   return (
