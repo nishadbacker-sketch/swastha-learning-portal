@@ -21,7 +21,9 @@ test("Footer retains existing official website URLs, logo, contact information a
  assert.match(footer,/https:\/\/swasthalearning\.com\/#top/);
  assert.match(footer,/https:\/\/swasthalearning\.com\/#appointment/);
  assert.match(footer,/https:\/\/swasthalearning\.com\/#faq/);
- assert.match(footer,/https:\/\/wa\.me\/919249056889/);
+ assert.match(footer,/https:\/\/wa\.me\/919745333889/);
+ assert.ok(footer.includes('href="tel:+919745333889"'));
+ assert.ok(!footer.includes("919249056889"));
  assert.match(footer,/logoUrl/);
  assert.match(footer,/swastha-official-logo-transparent-20261216\.png/);
  assert.match(footer,/href="mailto:support@swasthalearning\.com"/);

@@ -31,7 +31,8 @@ export default function MainWebsiteFooter() {
         <section className="swastha-site-footer__contact" aria-label="Contact Swastha Learning Clinic">
           <h3>Contact Us</h3>
           <ul>
-            <li><a href="https://wa.me/919249056889" target="_blank" rel="noopener noreferrer">WhatsApp: +91 92490 56889</a></li>
+            <li><a href="tel:+919745333889">Call: +91 97453 33889</a></li>
+            <li><a href="https://wa.me/919745333889" target="_blank" rel="noopener noreferrer">WhatsApp: +91 97453 33889</a></li>
             <li><a href="mailto:support@swasthalearning.com">support@swasthalearning.com</a></li>
             <li>
               <address className="swastha-site-footer__address">
