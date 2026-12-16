@@ -58,7 +58,7 @@ export default function StaffToolsMenu({ role, name, summary = [], sections = []
     <>
       <aside aria-label="Staff navigation" className="swastha-staff-sidebar">
         <div className="swastha-staff-sidebar__brand">
-          <img src="/swastha-learning-clinic-logo.png" alt="Swastha Learning Clinic — official logo" width={260} height={87}/>
+          <img src="/swastha-official-logo-transparent-20261216.png" alt="Swastha Learning Clinic — official logo" width={260} height={68}/>
           <span className="swastha-staff-sidebar__role">{role === "owner" ? "Owner" : role === "admin" ? "Super Admin" : role === "clinic_admin" ? "Clinic Admin" : "Teacher"} Workspace</span>
         </div>
         <nav aria-label="Staff dashboard home" className="swastha-staff-sidebar__home"><button type="button" className="swastha-staff-sidebar__home-link" aria-current="page" onClick={()=>router.push(home)}><StaffDashboardIcon/><span>Dashboard</span></button></nav>

@@ -37,7 +37,7 @@ export default function StaffRouteFrame({children}:{children:ReactNode}){
  return <div className="swastha-staff-route swastha-staff-route--subpage">
   {role&&<aside aria-label="Staff navigation" className={"swastha-staff-sidebar swastha-staff-sidebar--subpage"+(expanded?" is-open":"")}>
    <div className="swastha-staff-sidebar__brand">
-    <img src="/swastha-learning-clinic-logo.png" alt="Swastha Learning Clinic — official logo" width={260} height={87}/>
+    <img src="/swastha-official-logo-transparent-20261216.png" alt="Swastha Learning Clinic — official logo" width={260} height={68}/>
     <span className="swastha-staff-sidebar__role">{role.replace("_"," ")} Workspace</span>
    </div>
    <nav aria-label="Staff sections" className="swastha-staff-sidebar__sections">

@@ -966,7 +966,10 @@ body .swastha-site-footer__partner-logo {
    duplication. Keep only the image in the shared sidebar on staff routes. */
 .swastha-staff-route .swastha-staff-dashboard-shell>header img[src="/swastha-learning-clinic-logo.png"],
 .swastha-staff-route .swastha-staff-subpage__content img[src="/swastha-learning-clinic-logo.png"],
-.swastha-staff-route .swastha-workspace-header img[src="/swastha-learning-clinic-logo.png"] {
+.swastha-staff-route .swastha-workspace-header img[src="/swastha-learning-clinic-logo.png"],
+.swastha-staff-route .swastha-staff-dashboard-shell>header img[src="/swastha-official-logo-transparent-20261216.png"],
+.swastha-staff-route .swastha-staff-subpage__content img[src="/swastha-official-logo-transparent-20261216.png"],
+.swastha-staff-route .swastha-workspace-header img[src="/swastha-official-logo-transparent-20261216.png"] {
   display:none!important;
 }
 /* Admin/teacher/clinic overview headers must retain their action buttons but
@@ -975,7 +978,7 @@ body .swastha-site-footer__partner-logo {
 .swastha-staff-route .swastha-staff-dashboard-shell>header>div>div:first-child:not(:last-child) {
   display:none!important;
 }
-.swastha-staff-route .swastha-staff-sidebar__brand img[src="/swastha-learning-clinic-logo.png"] {
+.swastha-staff-route .swastha-staff-sidebar__brand img[src="/swastha-official-logo-transparent-20261216.png"] {
   display:block!important;
   width:min(224px,100%)!important;
   height:auto!important;
@@ -988,7 +991,7 @@ body .swastha-site-footer__partner-logo {
     z-index:20!important;
     top:auto!important;
   }
-  .swastha-staff-route .swastha-staff-sidebar__brand img[src="/swastha-learning-clinic-logo.png"] {
+  .swastha-staff-route .swastha-staff-sidebar__brand img[src="/swastha-official-logo-transparent-20261216.png"] {
     display:block!important;
     max-width:210px!important;
   }
@@ -1111,5 +1114,5 @@ body .swastha-site-footer__partner-logo {
 @media(max-width:640px){.swastha-clinic-operations-panel__heading button{width:100%;}.swastha-staff-workspace__operational#clinic-operations{padding:9px;}}
 
 /* Approved transparent clinic logo: preserve colour on light surfaces, white mark on dark surfaces. */
-img[src="/swastha-learning-clinic-logo.png"]{background:transparent!important;border-radius:0!important;}
-body .swastha-site-footer__logo,.swastha-staff-sidebar__brand img[src="/swastha-learning-clinic-logo.png"]{background:transparent!important;filter:brightness(0) invert(1);}
+img[src="/swastha-official-logo-transparent-20261216.png"],img[src="/swastha-learning-clinic-logo.png"]{background:transparent!important;border-radius:0!important;}
+body .swastha-site-footer__logo,.swastha-staff-sidebar__brand img[src="/swastha-official-logo-transparent-20261216.png"]{background:transparent!important;filter:brightness(0) invert(1);}

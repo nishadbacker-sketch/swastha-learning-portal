@@ -28,13 +28,23 @@ export function courseCertificateVerificationUrl(reference:string){
 
 /**
  * The uploaded Swastha template is a single exact background bitmap.
- * Keep all original geometric corners, logo, branding, type and border;
- * replace only sample fields and the non-functional QR.
+ * Keep the original geometric corners, type and border; replace the retired
+ * logo, sample fields and the non-functional QR with current approved assets.
  *
  * The source PNG must live at public/certificate-assets/approved-certificate-template.png.
  * Until the authorised asset is present, the previous working PDF remains the fallback.
  */
 const approvedTemplateUrl="/certificate-assets/approved-certificate-template.png";
+const officialLogoUrl="/swastha-official-logo-transparent-20261216.png";
+function loadOfficialLogo():Promise<HTMLImageElement>{
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  img.onload=()=>resolve(img);
+  img.onerror=()=>reject(new Error("Approved Swastha logo could not be loaded."));
+  img.src=officialLogoUrl;
+ });
+}
+
 async function loadApprovedCertificateTemplate():Promise<HTMLImageElement|null>{
  return new Promise(resolve=>{
   const image=new Image();
@@ -69,6 +79,11 @@ async function drawApprovedTemplate(
   pdf.text(text,sx(x),sy(y),{align:"center"});
  };
  pdf.addImage(image,"PNG",0,0,width,height);
+ // Retire the logo embedded in the old approved background; retain all other artwork.
+ const officialLogo=await loadOfficialLogo();
+ box(460,33,925,286,[250,250,250]);
+ const logoWidth=sx(450),logoHeight=logoWidth*officialLogo.naturalHeight/officialLogo.naturalWidth;
+ pdf.addImage(officialLogo,"PNG",sx(692.5)-logoWidth/2,sy(159.5)-logoHeight/2,logoWidth,logoHeight);
  // Erase only placeholder text regions from the exact background photograph.
  if(kind==="assessment"){
   box(280,588,1080,640);
@@ -127,14 +142,10 @@ export async function downloadCourseCertificatePDF(c:CourseCertificate,kind:Cert
  pdf.setDrawColor(184,151,51);pdf.setLineWidth(.55);pdf.rect(7,6,w-14,h-12,"S");
  pdf.setDrawColor(216,195,131);pdf.setLineWidth(.24);pdf.rect(10,9,w-20,h-18,"S");
 
- // Original Swastha logo provided and approved for this certificate.
- const officialLogo=await new Promise<HTMLImageElement>((resolve,reject)=>{
-  const img=new Image();
-  img.onload=()=>resolve(img);
-  img.onerror=()=>reject(new Error("Approved Swastha logo could not be loaded."));
-  img.src="/certificate-assets/swastha-official-logo.jpg";
- });
- pdf.addImage(officialLogo,"JPEG",112,9,73,44);
+ // Use the same approved logo as the rest of the portal.
+ const officialLogo=await loadOfficialLogo();
+ const logoWidth=110,logoHeight=logoWidth*officialLogo.naturalHeight/officialLogo.naturalWidth;
+ pdf.addImage(officialLogo,"PNG",(w-logoWidth)/2,9+(44-logoHeight)/2,logoWidth,logoHeight);
  pdf.setTextColor(10,86,46);pdf.setFont("times","bold");pdf.setFontSize(29);
  pdf.text("CERTIFICATE OF COMPLETION",w/2,65,{align:"center"});
  pdf.setDrawColor(184,151,51);pdf.setLineWidth(.45);

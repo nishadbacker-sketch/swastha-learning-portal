@@ -17,7 +17,7 @@ test("Every staff route uses the same compact visual scope, without wrapping the
 });
 test("Official Swastha logo stays in left staff sidebar with responsive header fallback",()=>{
  assert.match(menu,/swastha-staff-sidebar__brand/);
- assert.match(menu,/swastha-learning-clinic-logo\.png/);
+ assert.match(menu,/swastha-official-logo-transparent-20261216\.png/);
  assert.match(css,/\.swastha-staff-route \.swastha-staff-sidebar__brand img/);
  assert.match(css,/@media\(max-width:900px\)/);
  assert.match(css,/display:block!important/);

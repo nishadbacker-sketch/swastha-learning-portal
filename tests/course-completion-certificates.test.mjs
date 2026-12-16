@@ -40,7 +40,7 @@ test("Certificate PDF is downloadable and QR always points to a live verificatio
  assert.match(pdf,/programme_coordinator/);
  assert.match(pdf,/approving_director/);
  assert.match(pdf,/pdf\.addImage\(qr/);
- assert.match(pdf,/certificate-assets\/swastha-official-logo\.jpg/);
+ assert.match(pdf,/swastha-official-logo-transparent-20261216\.png/);
  assert.match(pdf,/pdf\.addImage\(officialLogo/);
  assert.match(pdf,/pdf\.save\(/);
  assert.match(pdf,/https:\/\/portal\.swasthalearning\.com\/verify\/certificate\//);
@@ -70,4 +70,11 @@ test("Exact uploaded certificate art overlays real values and QR, with a non-bre
   "await drawApprovedTemplate(pdf,approvedTemplate,c,QRCode,kind)"
  ];
  for(const fragment of required)assert.ok(pdf.includes(fragment),"Missing exact template rendering logic: "+fragment);
+});
+
+test("Both certificate paths use the latest official logo and the old embedded mark is covered",()=>{
+ assert.match(pdf,/const officialLogoUrl="\/swastha-official-logo-transparent-20261216\.png"/);
+ assert.match(pdf,/box\(460,33,925,286,\[250,250,250\]\)/);
+ assert.equal((pdf.match(/pdf\.addImage\(officialLogo,"PNG"/g)||[]).length,2);
+ assert.doesNotMatch(pdf,/swastha-official-logo\.jpg/);
 });

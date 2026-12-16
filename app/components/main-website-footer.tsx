@@ -1,4 +1,4 @@
-const logoUrl = "/swastha-learning-clinic-logo.png";
+const logoUrl = "/swastha-official-logo-transparent-20261216.png";
 
 export default function MainWebsiteFooter() {
   return (
@@ -11,7 +11,7 @@ export default function MainWebsiteFooter() {
               src={logoUrl}
               alt="Swastha Learning Clinic logo"
               width={250}
-              height={90}
+              height={66}
               loading="lazy"
               className="swastha-site-footer__logo"
             />
