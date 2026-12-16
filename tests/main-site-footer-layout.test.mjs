@@ -23,7 +23,7 @@ test("Footer retains existing official website URLs, logo, contact information a
  assert.match(footer,/https:\/\/swasthalearning\.com\/#faq/);
  assert.match(footer,/https:\/\/wa\.me\/919249056889/);
  assert.match(footer,/logoUrl/);
- assert.match(footer,/5e22f354-b41c-4d94-b43f-221d0f2d3db8\.jpg/);
+ assert.match(footer,/swastha-official-logo-transparent-20261216\.png/);
  assert.match(footer,/href="mailto:support@swasthalearning\.com"/);
  assert.match(footer,/MXVQ\+Q66, Perumbadappu,/);
  assert.match(footer,/Keralam 679580/);
