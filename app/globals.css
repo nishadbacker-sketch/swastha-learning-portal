@@ -421,8 +421,8 @@ body .swastha-site-footer__logo {
   height: auto;
   max-height: 106px;
   object-fit: contain;
-  border-radius: 6px;
-  background: #fff;
+  border-radius: 0;
+  background: transparent;
   padding: 4px;
 }
 body .swastha-site-footer ul {
@@ -596,7 +596,7 @@ body .swastha-site-footer__partner-logo {
 /* Official Swastha logo and fixed staff sidebar: desktop spacious content, mobile stacked menu. */
 .swastha-staff-sidebar{position:fixed;inset:0 auto 0 0;width:294px;height:100dvh;overflow-y:auto;z-index:30;overscroll-behavior:contain;background:linear-gradient(165deg,#075b4d,#043c36);color:#fff;padding:14px 12px 30px;box-shadow:2px 0 20px #052d2929;}
 .swastha-staff-sidebar__brand{display:grid;gap:9px;padding:6px 5px 14px;border-bottom:1px solid #ffffff43;position:sticky;top:0;z-index:2;background:#075b4d;border-radius:9px 9px 0 0;}
-.swastha-staff-sidebar__brand img{display:block;width:min(255px,100%);height:auto;object-fit:contain;background:#fff;border-radius:9px;padding:5px;box-sizing:border-box;}
+.swastha-staff-sidebar__brand img{display:block;width:min(255px,100%);height:auto;object-fit:contain;background:transparent;border-radius:0;padding:5px;box-sizing:border-box;}
 .swastha-staff-sidebar__role{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#d7f1e3;}
 .swastha-staff-sidebar__sections{display:grid;gap:3px;margin:12px 0 16px;}
 .swastha-staff-sidebar__sections button{width:100%;border:1px solid transparent;border-radius:8px;text-align:left;background:transparent;color:#fff;padding:10px 12px;cursor:pointer;font-size:14px;font-weight:700;}
@@ -1109,3 +1109,7 @@ body .swastha-site-footer__partner-logo {
 .swastha-staff-workspace__operational#clinic-operations{margin-top:18px;scroll-margin-top:100px;}
 .swastha-staff-workspace__operational#clinic-operations>summary{padding:4px 2px;list-style-position:inside;font-size:15px;}
 @media(max-width:640px){.swastha-clinic-operations-panel__heading button{width:100%;}.swastha-staff-workspace__operational#clinic-operations{padding:9px;}}
+
+/* Approved transparent clinic logo: preserve colour on light surfaces, white mark on dark surfaces. */
+img[src="/swastha-learning-clinic-logo.png"]{background:transparent!important;border-radius:0!important;}
+body .swastha-site-footer__logo,.swastha-staff-sidebar__brand img[src="/swastha-learning-clinic-logo.png"]{background:transparent!important;filter:brightness(0) invert(1);}
