@@ -14,7 +14,7 @@ test("One shared main-site footer renders through the root portal layout",()=>{
  assert.match(footer,/swastha-site-footer__links/);
  assert.match(footer,/swastha-site-footer__contact/);
  assert.match(footer,/swastha-site-footer__bottom/);
- assert.match(footer,/Nurturing Every Ability, Empowering Every Child/);
+ assert.match(footer,/© 2026 Swastha Learning Clinic\. All rights reserved\./);
  assert.doesNotMatch(parent,/<footer style=\{\{textAlign:"center",padding:24,color:gray\}\}/);
 });
 test("Footer retains existing official website URLs, logo, contact information and green colours",()=>{
@@ -27,18 +27,21 @@ test("Footer retains existing official website URLs, logo, contact information a
  assert.match(footer,/href="mailto:support@swasthalearning\.com"/);
  assert.match(footer,/MXVQ\+Q66, Perumbadappu,/);
  assert.match(footer,/Keralam 679580/);
- assert.match(footer,/Book an Assessment/);
+ assert.match(footer,/Go to Free Assessment/);
  assert.match(footer,/Appointment Details/);
+ assert.match(footer,/Start with a simple step/);
+ assert.match(footer,/swastha-site-footer__action/);
+ assert.match(css,/background:#f4c875/);
  assert.match(footer,/FAQs/);
  assert.doesNotMatch(footer,/Ask for clinic location/);
  assert.match(css,/\.swastha-site-footer__address span \{/);
  assert.match(css,/body footer\.swastha-site-footer \{/);
- assert.match(css,/background: #176b58/);
+ assert.match(css,/background: #103c37/);
 });
-test("Footer stays in a responsive three-column layout without changing dashboard controls",()=>{
- assert.match(css,/grid-template-columns: minmax\(0, 1\.6fr\) minmax\(0, \.8fr\) minmax\(0, 1fr\)/);
- assert.match(css,/@media \(max-width: 760px\)/);
- assert.match(css,/@media \(max-width: 480px\)/);
+test("Footer stays in a responsive four-column layout without changing dashboard controls",()=>{
+ assert.match(css,/grid-template-columns: 1\.4fr 1fr 1fr 1\.1fr/);
+ assert.match(css,/@media \(max-width:760px\)/);
+ assert.match(css,/grid-template-columns:1fr 1fr/);
  assert.match(css,/swastha-site-footer__bottom/);
  assert.match(css,/swastha-site-footer a:focus-visible/);
  assert.match(parent,/import ParentNotifications from/);

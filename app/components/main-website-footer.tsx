@@ -10,8 +10,8 @@ export default function MainWebsiteFooter() {
             <img
               src={logoUrl}
               alt="Swastha Learning Clinic logo"
-              width={250}
-              height={66}
+              width={300}
+              height={79}
               loading="lazy"
               className="swastha-site-footer__logo"
             />
@@ -19,17 +19,17 @@ export default function MainWebsiteFooter() {
         </section>
 
         <nav className="swastha-site-footer__links" aria-label="Footer quick links">
-          <h2>Quick Links</h2>
+          <h3>Quick Links</h3>
           <ul>
             <li><a href="https://swasthalearning.com/#top">Home</a></li>
-            <li><a href="https://swasthalearning.com/#appointment">Book an Assessment</a></li>
+            <li><a href="https://swasthalearning.com/#appointment">Go to Free Assessment</a></li>
             <li><a href="https://swasthalearning.com/#appointment">Appointment Details</a></li>
             <li><a href="https://swasthalearning.com/#faq">FAQs</a></li>
           </ul>
         </nav>
 
         <section className="swastha-site-footer__contact" aria-label="Contact Swastha Learning Clinic">
-          <h2>Contact Us</h2>
+          <h3>Contact Us</h3>
           <ul>
             <li><a href="https://wa.me/919249056889" target="_blank" rel="noopener noreferrer">WhatsApp: +91 92490 56889</a></li>
             <li><a href="mailto:support@swasthalearning.com">support@swasthalearning.com</a></li>
@@ -41,9 +41,14 @@ export default function MainWebsiteFooter() {
             </li>
           </ul>
         </section>
+        <section className="swastha-site-footer__assessment" aria-label="Free assessment">
+          <h3>Start with a simple step</h3>
+          <p>Tell us about your child and choose a preferred appointment time.</p>
+          <a className="swastha-site-footer__action" href="https://swasthalearning.com/#appointment">Go to Free Assessment ↗</a>
+        </section>
       </div>
       <div className="swastha-site-footer__bottom">
-        <p>Nurturing Every Ability, Empowering Every Child.</p>
+        <div>© 2026 Swastha Learning Clinic. All rights reserved.</div>
         <div className="swastha-site-footer__credit">
           <span className="swastha-site-footer__credit-label">Website Designed &amp; Developed by</span>
           <a
